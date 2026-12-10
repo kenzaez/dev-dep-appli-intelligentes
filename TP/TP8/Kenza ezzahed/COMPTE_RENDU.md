@@ -236,12 +236,11 @@ Voir `docs/adr/007-taille-des-morceaux.md` : morceaux de **150 mots, chevaucheme
 ## 6. Le rendu Git
 
 Branche, commits, lien de la pull request, état de la CI (verte ?) :
-Branche : tp8, créée depuis main.
-Commit : « TP8 : rendu Kenza Ezzahed », dans le dossier TP/TP8/Kenza ezzahed
-(COMPTE_RENDU.md, maintai/llm.py, maintai/rag/index.py, docs/adr/007-taille-des-morceaux.md).
-Pull request : pas encore ouverte.
-CI : pas de run, car le ci.yml du TP8 n'est pas à la racine du dépôt.
-Tests en local : 73 passed, ruff check sans erreur.
+
+- Poussé directement sur main, comme les autres membres du groupe (commit « TP8 : rendu Kenza Ezzahed »).
+- Pull request : aucune.
+- CI : pas de run, car le ci.yml du TP8 n'est pas à la racine du dépôt.
+- Tests en local : 73 passed, ruff check sans erreur.
 
 ## 7. Ce qui reste flou
 
