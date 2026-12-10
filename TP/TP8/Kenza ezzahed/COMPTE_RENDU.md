@@ -101,8 +101,10 @@ Un incident **valide mais faux** que vous avez obtenu : le message, la réponse,
 
 **Prédiction.** Avec des morceaux de 30 mots, puis de 150 mots : lequel aura le meilleur hit@3 ? le meilleur hit@1 ? Pourquoi ?
 
-… (à remplir)
-
+Je pense que les morceaux de 150 mots auront le meilleur hit@3, parce qu'un long morceau a plus
+de chances de contenir la réponse attendue avec son contexte (nom de la machine + chiffre).
+Pour le hit@1, je pense que les morceaux de 30 mots seront meilleurs, parce qu'un petit morceau
+parle d'un seul sujet : son vecteur est plus précis et se rapproche plus de la question.
 Vos fonctions `decouper` et `chercher` :
 
 ```python
@@ -234,9 +236,22 @@ Voir `docs/adr/007-taille-des-morceaux.md` : morceaux de **150 mots, chevaucheme
 ## 6. Le rendu Git
 
 Branche, commits, lien de la pull request, état de la CI (verte ?) :
-
-… (à remplir après le push : branche `tp8`, lien de la PR, CI verte ou non)
+Branche : tp8, créée depuis main.
+Commit : « TP8 : rendu Kenza Ezzahed », dans le dossier TP/TP8/Kenza ezzahed
+(COMPTE_RENDU.md, maintai/llm.py, maintai/rag/index.py, docs/adr/007-taille-des-morceaux.md).
+Pull request : pas encore ouverte.
+CI : pas de run, car le ci.yml du TP8 n'est pas à la racine du dépôt.
+Tests en local : 73 passed, ruff check sans erreur.
 
 ## 7. Ce qui reste flou
 
-… (à remplir)
+- Comment vérifier qu'un incident est juste, et pas seulement valide : Pydantic vérifie la forme,
+  mais rien ne détecte que « pompe un peu chaude » devient « autre », urgence 2.
+- Le formulaire n'a qu'une case symptôme : que faire quand le message en décrit deux
+  (surchauffe ET vibration) ?
+- À partir de quel score de cosinus peut-on dire qu'un morceau est vraiment pertinent ?
+  0,58 est-il bon ou pas avec ce modèle ?
+- Avec seulement 15 questions de test, une question vaut 0,07 de hit@k : est-ce assez
+  pour choisir une taille de morceaux ?
+- Comment le LLM va lire les morceaux trouvés en séance 11, et si 450 mots de contexte
+  seront trop lents sur un portable sans carte graphique.
