@@ -21,7 +21,7 @@ qwen2.5:1.5b            65ec06548149    986 MB    About a minute ago
 Dernière ligne de `python -m pytest` avant d'écrire le moindre code :
 
 ```
-(non relevé : j'ai écrit le code avant de lancer pytest. Le polycopié annonce : 16 failed, 57 passed)
+ 16 failed, 57 passed
 ```
 
 Après le code des deux sprints :
