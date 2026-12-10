@@ -34,7 +34,11 @@ Après le code des deux sprints :
 
 **Prédiction.** Sur les 5 messages de `messages.txt`, combien de réponses du LLM seront valides **sans** le schéma imposé ? Et avec ?
 
-Sans : … (à remplir)  ·  Avec : … (à remplir)
+Sans : 2  ·  Avec : 5
+
+Sans schéma, je pense que le modèle va parfois ajouter du texte autour du JSON ou mal nommer
+les champs, donc seulement 2 réponses sur 5 passeront Pydantic. Avec le schéma imposé par
+`format`, le modèle ne peut écrire que du JSON qui respecte le formulaire : 5 sur 5.
 
 Mesuré ensuite (Ollama, `qwen2.5:1.5b`, température 0) : **sans schéma 0/5 valides**, **avec schéma 5/5 valides**.
 Sans schéma, le modèle encadre toujours sa réponse par ```` ```json ... ``` ```` (Pydantic refuse : « Invalid JSON: expected value at line 1 column 1 »),
