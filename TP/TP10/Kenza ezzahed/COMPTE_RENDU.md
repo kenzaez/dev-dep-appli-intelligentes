@@ -1,6 +1,6 @@
 # Compte rendu · TP10 : MaintAI 1.0, mesuré, expliqué, documenté
 
-**Groupe :** **1**  ·  **Membres :** Kenza Ezzahed, ****  ·  **Date :** 24/12/2026
+**Groupe :** G1  ·  **Membres :** Kenza Ezzahed  ·  **Date :** 24/12/2026
 
 > Remplissez chaque partie dans ce fichier, puis rendez-le avec la pull request du TP10.
 > Collez les sorties du terminal entre les lignes ``` (trois accents graves).
@@ -214,7 +214,8 @@ La fiche `docs/model_card.md` est remplie (`tests/test_model_card.py` passe) : o
 
 Le tag `v1.0.0` et l'image publiée sur `ghcr.io` (lien) :
 
-**[À compléter après la fusion : lien du tag et de l'image.]**
+- Tag : https://github.com/kenzaez/dev-dep-appli-intelligentes/releases/tag/v1.0.0
+- Image : `ghcr.io/kenzaez/maintai:v1.0.0`
 
 ## 5. Décision : l'ADR 009 « le seuil par le coût »
 
@@ -246,7 +247,12 @@ reçoit 238 alertes au lieu de 164, et rate 17 pannes au lieu de 34.
 
 Branche, commits, lien de la pull request, état de la CI (verte ?), tag :
 
-**[À compléter après la pull request.]**
+- Branche : `tp10`, fusionnée dans `main`.
+- Commit : `fe32a58` « TP10 : rendu Kenza Ezzahed ».
+- Pull request : https://github.com/kenzaez/dev-dep-appli-intelligentes/pull/5
+- CI : verte sur la pull request (`test` et `image`), puis sur `main` après la fusion.
+- Tests : 133 passed, `ruff check` sans erreur.
+- Tag : `v1.0.0`.
 
 ## 8. Ce qui reste flou
 
