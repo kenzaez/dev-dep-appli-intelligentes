@@ -2,9 +2,6 @@
 
 **Groupe :** G1  ·  **Membres :** Kenza Ezzahed  ·  **Date :** 24/12/2026
 
-> Remplissez chaque partie dans ce fichier, puis rendez-le avec la pull request du TP10.
-> Collez les sorties du terminal entre les lignes ``` (trois accents graves).
-> Quand une partie demande une **prédiction**, écrivez-la **avant** d'exécuter, et ne la corrigez pas ensuite.
 
 ---
 
