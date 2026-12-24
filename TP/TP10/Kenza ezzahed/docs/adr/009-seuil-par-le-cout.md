@@ -1,6 +1,6 @@
 # ADR 009 : le seuil d'alerte choisi par le coût
 
-Date : 24/12/2026 · Auteurs : Kenza Ezzahed (groupe à compléter)
+Date : 24/12/2026 · Auteurs : Kenza Ezzahed (groupe G1)
 
 ## Contexte
 L'atelier subit trop de pannes imprévues. Le seuil 0,3 avait été choisi à l'œil (ADR 004), sans dire ce que

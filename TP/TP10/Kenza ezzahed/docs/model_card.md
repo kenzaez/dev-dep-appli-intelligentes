@@ -1,6 +1,6 @@
 # Fiche du modèle : MaintAI, prédiction de panne
 
-Version : 1.0.0 · Date : 24/12/2026 · Équipe : Kenza Ezzahed (groupe à compléter)
+Version : 1.0.0 · Date : 24/12/2026 · Équipe : Kenza Ezzahed (groupe G1)
 
 ## Ce que fait le modèle
 Le modèle reçoit un relevé de quatre capteurs d'une machine et rend une probabilité de panne, avec une alerte si elle
