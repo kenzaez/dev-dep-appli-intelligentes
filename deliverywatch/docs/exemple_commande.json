@@ -1,0 +1,19 @@
+{
+  "date_achat": "2018-07-10",
+  "date_estimee": "2018-08-03",
+  "limite_expedition": "2018-07-16",
+  "prix_total": 129.9,
+  "frais_port": 22.5,
+  "nb_articles": 1,
+  "nb_vendeurs": 1,
+  "poids_g": 1200,
+  "volume_cm3": 8000,
+  "categorie": "moveis_decoracao",
+  "distance_km": 850,
+  "etat_client": "BA",
+  "etat_vendeur": "SP",
+  "vendeur_taux_retard": 0.08,
+  "vendeur_nb_commandes": 120,
+  "date_du_jour": "2018-07-27",
+  "date_expedition": null
+}
