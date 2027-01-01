@@ -1,0 +1,15 @@
+{"question": "Le vendeur n'a toujours pas envoyé le colis, qui faut-il contacter d'abord ?", "source": "procedure_retard.md", "attendu": "contacter le vendeur en premier"}
+{"question": "À partir de combien de jours de retard peut-on offrir un bon d'achat ?", "source": "procedure_retard.md", "attendu": "5 jours de retard"}
+{"question": "Le suivi ne bouge plus depuis longtemps, quand dit-on que le colis est perdu ?", "source": "procedure_colis_perdu.md", "attendu": "10 jours"}
+{"question": "Combien de temps dure une enquête du transporteur ?", "source": "procedure_colis_perdu.md", "attendu": "7 jours ouvrés"}
+{"question": "Le site dit livré mais la cliente n'a rien eu, que faire ?", "source": "procedure_colis_perdu.md", "attendu": "voisins"}
+{"question": "Quelles photos demander quand un produit arrive cassé ?", "source": "procedure_colis_abime.md", "attendu": "deux photos"}
+{"question": "Seul le carton est écrasé, le produit va bien : que propose-t-on ?", "source": "procedure_colis_abime.md", "attendu": "10 %"}
+{"question": "Combien coûte un changement d'adresse une fois le colis parti ?", "source": "procedure_adresse.md", "attendu": "15 réais"}
+{"question": "Peut-on modifier l'adresse sur un simple coup de fil ?", "source": "procedure_adresse.md", "attendu": "par écrit"}
+{"question": "Jusqu'à quel montant puis-je rembourser sans demander l'accord de mon chef ?", "source": "procedure_remboursement.md", "attendu": "500 réais"}
+{"question": "En combien de temps le client récupère-t-il son argent ?", "source": "procedure_remboursement.md", "attendu": "10 jours ouvrés"}
+{"question": "Le client a changé d'avis, combien de temps a-t-il pour renvoyer l'article ?", "source": "procedure_retour.md", "attendu": "7 jours après la réception"}
+{"question": "Comment envoyer un meuble de 45 kg ?", "source": "guide_transporteurs.md", "attendu": "service fret"}
+{"question": "Combien de jours ajouter au délai pendant le Black Friday ?", "source": "guide_periodes_de_pointe.md", "attendu": "3 jours au délai"}
+{"question": "Sous combien de temps faut-il répondre à une réclamation ?", "source": "guide_messages_clients.md", "attendu": "4 heures"}

@@ -1,0 +1,20 @@
+{"message": "Commande A1042 : toujours rien reçu alors que c'était prévu lundi dernier.", "attendu": {"type": "retard", "numero_commande": "A1042", "urgence": 2}}
+{"message": "Le colis de la commande B2210 est arrivé complètement écrasé, le vase est en morceaux. Je veux être remboursée !", "attendu": {"type": "colis_abime", "numero_commande": "B2210", "urgence": 3}}
+{"message": "Bonjour, je me suis trompé de numéro de rue pour la commande C3301, c'est le 48 et pas le 84.", "attendu": {"type": "adresse_incorrecte", "numero_commande": "C3301", "urgence": 2}}
+{"message": "Le transporteur nous dit qu'il ne retrouve plus le colis D4415 dans son entrepôt.", "attendu": {"type": "colis_perdu", "numero_commande": "D4415", "urgence": 2}}
+{"message": "Pouvez-vous m'envoyer la facture de la commande E5520 ? Merci, rien d'urgent.", "attendu": {"type": "autre", "numero_commande": "E5520", "urgence": 1}}
+{"message": "Ma commande F6078 a trois jours de retard et c'est pour un anniversaire demain, sinon j'annule.", "attendu": {"type": "retard", "numero_commande": "F6078", "urgence": 3}}
+{"message": "Le site indique livré pour G7121 mais je n'ai absolument rien reçu, le gardien non plus.", "attendu": {"type": "colis_perdu", "numero_commande": "G7121", "urgence": 2}}
+{"message": "Un client a déménagé, il faut changer l'adresse de livraison de H8003.", "attendu": {"type": "adresse_incorrecte", "numero_commande": "H8003", "urgence": 2}}
+{"message": "Le carton de J9134 était ouvert et mouillé à la réception.", "attendu": {"type": "colis_abime", "numero_commande": "J9134", "urgence": 2}}
+{"message": "Merci beaucoup, tout est bien arrivé, produit parfait !", "attendu": {"type": "autre", "numero_commande": null, "urgence": 1}}
+{"message": "Le suivi de K1077 est bloqué à São Paulo depuis une semaine, la date promise est passée.", "attendu": {"type": "retard", "numero_commande": "K1077", "urgence": 2}}
+{"message": "Il manque le numéro d'appartement dans l'adresse de la commande L2089, le livreur est reparti.", "attendu": {"type": "adresse_incorrecte", "numero_commande": "L2089", "urgence": 2}}
+{"message": "Écran fissuré à l'ouverture, commande M3190. Remboursez-moi immédiatement ou je porte plainte.", "attendu": {"type": "colis_abime", "numero_commande": "M3190", "urgence": 3}}
+{"message": "Le transporteur confirme la perte du colis N4256, la cliente exige un remboursement aujourd'hui.", "attendu": {"type": "colis_perdu", "numero_commande": "N4256", "urgence": 3}}
+{"message": "Est-ce que vous livrez aussi le samedi ?", "attendu": {"type": "autre", "numero_commande": null, "urgence": 1}}
+{"message": "Mon colis devait arriver hier, pas de nouvelles. Je n'ai plus le numéro de commande.", "attendu": {"type": "retard", "numero_commande": null, "urgence": 2}}
+{"message": "P5302 : bouteille cassée dans le carton, tout a coulé.", "attendu": {"type": "colis_abime", "numero_commande": "P5302", "urgence": 2}}
+{"message": "Je voudrais savoir comment créer un compte vendeur.", "attendu": {"type": "autre", "numero_commande": null, "urgence": 1}}
+{"message": "Q6418 n'est toujours pas là, j'en ai besoin aujourd'hui pour mon travail, je vais annuler !", "attendu": {"type": "retard", "numero_commande": "Q6418", "urgence": 3}}
+{"message": "L'adresse de R7525 est fausse, le code postal ne correspond pas à la ville.", "attendu": {"type": "adresse_incorrecte", "numero_commande": "R7525", "urgence": 2}}
