@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeliveryWatch</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem }
+  label { display: block; margin: .6rem 0 } input { font: inherit; width: 100%; box-sizing: border-box; padding: .3rem }
+  button { font: inherit; padding: .4rem 1rem; margin-top: .6rem } output { display: block; margin-top: 1rem; font-weight: 600 }
+</style>
+<h1>DeliveryWatch : essai de l'API</h1>
+<p>Servez cette page avec <code>python -m http.server 5500 -d web</code>. Une autre adresse est bloquée par CORS.</p>
+<form id="f">
+  <label>Clé API <input name="cle" type="password" required></label>
+  <label>Date d'achat <input name="date_achat" type="date" value="2018-07-10" required></label>
+  <label>Date promise <input name="date_estimee" type="date" value="2018-08-03" required></label>
+  <label>Aujourd'hui <input name="date_du_jour" type="date" value="2018-07-27" required></label>
+  <label>Date d'expédition (vide si pas encore parti) <input name="date_expedition" type="date"></label>
+  <label>Distance (km) <input name="distance_km" type="number" min="0" max="5000" value="850" required></label>
+  <button>Prédire</button>
+</form>
+<output id="r"></output>
+<script>
+  const f = document.getElementById("f"), r = document.getElementById("r");
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(f));
+    const commande = {
+      date_achat: v.date_achat, date_estimee: v.date_estimee, limite_expedition: v.date_achat,
+      date_du_jour: v.date_du_jour, date_expedition: v.date_expedition || null, distance_km: Number(v.distance_km),
+      prix_total: 129.9, frais_port: 22.5, nb_articles: 1, poids_g: 1200, volume_cm3: 8000,
+      categorie: "moveis_decoracao", etat_client: "BA", etat_vendeur: "SP",
+      vendeur_taux_retard: 0.08, vendeur_nb_commandes: 120,
+    };
+    r.textContent = "Calcul...";
+    try {
+      const rep = await fetch("http://localhost:8000/v1/predict", {
+        method: "POST", headers: { "Content-Type": "application/json", "X-API-Key": v.cle }, body: JSON.stringify(commande),
+      });
+      const d = await rep.json();
+      r.textContent = rep.ok
+        ? `Risque de retard : ${Math.round(d.probabilite_retard * 100)} % (${{ alerte: "ALERTE", a_surveiller: "à surveiller", aucun: "pas d'alerte" }[d.niveau]})`
+        : `Erreur ${rep.status} : ${typeof d.detail === "string" ? d.detail : d.detail[0].msg}`;
+    } catch { r.textContent = "API injoignable, ou adresse de cette page non autorisée (CORS)."; }
+  });
+</script>
+</html>
