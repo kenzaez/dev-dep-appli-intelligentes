@@ -1,0 +1,38 @@
+# Déployer sur une autre machine : seulement Docker, sans Python ni code source.
+# Dans ce dossier : ce fichier, un .env (copié de .env.example), models/, data/ et index/.
+# Lancer : docker compose up -d      Changer ou revenir de version : modifier DW_IMAGE dans .env, puis relancer
+
+services:
+  api:
+    image: ${DW_IMAGE:?indiquez DW_IMAGE dans .env}
+    env_file: .env
+    environment:
+      DW_LLM_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models:ro
+      - ./index:/app/index
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/health').raise_for_status()"]
+      interval: 10s
+      retries: 6
+    restart: unless-stopped
+
+  ui:
+    image: ${DW_IMAGE:?indiquez DW_IMAGE dans .env}
+    command: ["python", "-m", "streamlit", "run", "ui/app.py", "--server.address=0.0.0.0", "--server.port=8501",
+              "--server.headless=true", "--browser.gatherUsageStats=false"]
+    environment:
+      DW_API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

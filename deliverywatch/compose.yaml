@@ -1,0 +1,36 @@
+# DeliveryWatch en deux conteneurs.
+# Lancer : docker compose up --build      Arrêter : docker compose down
+
+services:
+  api:
+    build: .
+    image: deliverywatch:1.0.0
+    env_file: .env
+    environment:
+      DW_LLM_URL: http://host.docker.internal:11434    # Ollama tourne sur le PC, pas dans le conteneur
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:${DW_PORT:-8000}:8000"          # ce PC seulement ; DW_PORT dans .env si 8000 est pris
+    volumes:
+      - ./models:/app/models:ro        # le modèle entraîné, en lecture seule
+      - ./index:/app/index             # réécrit par /v1/reindex
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/health').raise_for_status()"]
+      interval: 10s
+      retries: 6
+
+  ui:
+    image: deliverywatch:1.0.0         # la même image, une autre commande
+    command: ["python", "-m", "streamlit", "run", "ui/app.py", "--server.address=0.0.0.0", "--server.port=8501",
+              "--server.headless=true", "--browser.gatherUsageStats=false"]
+    environment:
+      DW_API_URL: http://api:8000      # le nom du service, pas localhost
+    ports:
+      - "127.0.0.1:${DW_UI_PORT:-8501}:8501"
+    volumes:
+      - ./data:/app/data:ro            # les commandes à afficher
+    depends_on:
+      api:
+        condition: service_healthy
